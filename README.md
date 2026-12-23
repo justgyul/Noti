@@ -1,7 +1,10 @@
 # Noti
 
 iOS에서는 알림을 수정/저장하는 행위가 금지되어, 개발은 Android 기준으로만 될 예정입니다.
+
 갤럭시에서 사용할 수 있는 알림 앱 두 가지예요. 하나만 써도, 함께 써도 돼요.
+
+One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 
 ![왼쪽은 알림 서랍장, 오른쪽은 알림 디자인](card.png)
 
@@ -9,8 +12,6 @@ iOS에서는 알림을 수정/저장하는 행위가 금지되어, 개발은 And
 |---|---|---|
 | **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDrawer-v1.0.4.apk) |
 | **알림 디자인** | 기본 알림 팝업을 뒤가 은은하게 비치는 디자인으로 바꿔요. | [NotiDesign-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDesign-v1.0.4.apk) |
-
-One UI 4.0(Android 12) 이상에서 쓸 수 있어요. 소개와 자세한 설치 방법은 **[noti-apps.netlify.app](https://noti-apps.netlify.app)** 에서 볼 수 있어요.
 
 ## 설치
 
