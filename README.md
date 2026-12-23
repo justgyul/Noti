@@ -10,8 +10,8 @@ One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 
 | 앱 | 하는 일 | 받기 |
 |---|---|---|
-| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDrawer-v1.0.4.apk) |
-| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDesign-v1.0.4.apk) |
+| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.5.apk](https://github.com/justgyul/Noti/releases/download/v1.0.5/NotiDrawer-v1.0.5.apk) |
+| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.5.apk](https://github.com/justgyul/Noti/releases/download/v1.0.5/NotiDesign-v1.0.5.apk) |
 
 > [!WARNING]
 > **알림 디자인을 지우기 전에** 앱에서 **새 알림 디자인 사용**을 먼저 꺼 주세요. 끄지 않고 지우면 휴대폰의 기본 알림 팝업도 계속 뜨지 않아요.
@@ -197,7 +197,7 @@ adb shell pm grant com.justgyul.notidesign android.permission.WRITE_SECURE_SETTI
 
 - 알림 내용은 휴대폰 밖으로 보내지 않아요.
 - 알림 서랍장에 저장한 알림과 사진은 암호화해서 휴대폰 안에만 보관하고, 휴대폰 백업에도 넣지 않아요.
-- 인터넷은 **업데이트 확인**을 눌러 새 버전을 확인하고 받을 때만 써요. 이때 사이트를 운영하는 Netlify에 IP 주소 같은 접속 정보가 전달될 수 있어요.
+- 인터넷은 **업데이트 확인**을 눌러 새 버전을 확인하고 받을 때만 써요. 이때 앱 파일이 있는 GitHub나 Netlify에 IP 주소 같은 접속 정보가 전달될 수 있어요.
 - 진단 기록에는 앱 이름과 처리 결과만 남고, 알림 제목과 내용은 남지 않아요.
 - 광고와 회원 가입이 없어요.
 
