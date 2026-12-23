@@ -11,7 +11,7 @@ One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 | 앱 | 하는 일 | 받기 |
 |---|---|---|
 | **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDrawer-v1.0.4.apk) |
-| **알림 디자인** | 기본 알림 팝업이 부드러운 에니메이션과 이쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDesign-v1.0.4.apk) |
+| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.4.apk](https://github.com/justgyul/Noti/releases/download/v1.0.4/NotiDesign-v1.0.4.apk) |
 
 > [!WARNING]
 > **알림 디자인을 지우기 전에** 앱에서 **새 알림 디자인 사용**을 먼저 꺼 주세요. 끄지 않고 지우면 휴대폰의 기본 알림 팝업도 계속 뜨지 않아요.
