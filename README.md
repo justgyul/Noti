@@ -10,8 +10,8 @@ One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 
 | 앱 | 하는 일 | 받기 |
 |---|---|---|
-| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.5.apk](https://github.com/justgyul/Noti/releases/download/v1.0.5/NotiDrawer-v1.0.5.apk) |
-| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.5.apk](https://github.com/justgyul/Noti/releases/download/v1.0.5/NotiDesign-v1.0.5.apk) |
+| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.6.apk](https://github.com/justgyul/Noti/releases/download/v1.0.6/NotiDrawer-v1.0.6.apk) |
+| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.6.apk](https://github.com/justgyul/Noti/releases/download/v1.0.6/NotiDesign-v1.0.6.apk) |
 
 > [!WARNING]
 > **알림 디자인을 지우기 전에** 앱에서 **새 알림 디자인 사용**을 먼저 꺼 주세요. 끄지 않고 지우면 휴대폰의 기본 알림 팝업도 계속 뜨지 않아요.
@@ -155,6 +155,8 @@ adb shell pm grant com.justgyul.notidesign android.permission.WRITE_SECURE_SETTI
 | 화면 모드 | 시스템 설정, 라이트, 다크 | 시스템 설정 |
 | 시간 표시 방식 | 오전/오후, 24시간 | 오전/오후 |
 
+잠금화면에서 알림 때문에 켜진 화면은 **알림 표시 시간 + 2초** 뒤에 꺼져요. 그사이 새 알림이 오면 처음부터 다시 세고, 화면을 만지면 휴대폰의 화면 꺼짐 시간을 따라요.
+
 **단체방 알림 줄이기**는 같은 단체방 팝업이 1분 안에 5번 뜨면 그 방만 잠시 쉬었다가 모아서 알려 주는 기능이에요. 쉬는 시간은 1분이고, 계속 몰리면 3분, 5분으로 늘어나요. 1:1 대화와 다른 방은 그대로 알려 줘요.
 
 잘 되는지 보고 싶으면 **개발자 도구 → 알림 테스트**를 눌러 주세요. 3초 뒤에 테스트 알림이 떠요.
@@ -197,11 +199,11 @@ adb shell pm grant com.justgyul.notidesign android.permission.WRITE_SECURE_SETTI
 
 - 알림 내용은 휴대폰 밖으로 보내지 않아요.
 - 알림 서랍장에 저장한 알림과 사진은 암호화해서 휴대폰 안에만 보관하고, 휴대폰 백업에도 넣지 않아요.
-- 인터넷은 **업데이트 확인**을 눌러 새 버전을 확인하고 받을 때만 써요. 이때 앱 파일이 있는 GitHub나 Netlify에 IP 주소 같은 접속 정보가 전달될 수 있어요.
+- 인터넷은 **업데이트 확인**을 눌러 새 버전을 확인하고 받을 때만 써요. 이때 앱 파일이 있는 GitHub에 IP 주소 같은 접속 정보가 전달될 수 있어요.
 - 진단 기록에는 앱 이름과 처리 결과만 남고, 알림 제목과 내용은 남지 않아요.
 - 광고와 회원 가입이 없어요.
 
-전체 내용은 개인정보처리방침([알림 서랍장](https://noti-apps.netlify.app/privacy), [알림 디자인](https://noti-apps.netlify.app/privacy-design))에 있어요.
+전체 내용은 개인정보처리방침([알림 서랍장](https://justgyul.github.io/Noti/privacy.html), [알림 디자인](https://justgyul.github.io/Noti/privacy-design.html))에 있어요.
 
 ## 의견 보내기
 
@@ -211,4 +213,4 @@ Issues는 누구나 볼 수 있으니 알림 내용이 보이는 화면은 올�
 
 ---
 
-이 저장소에는 설치 파일만 있고 앱의 코드는 공개하지 않아요. 개인이 만든 앱이며 삼성전자와 관련이 없어요. 소개 사이트: [noti-apps.netlify.app](https://noti-apps.netlify.app)
+이 저장소에는 설치 파일만 있고 앱의 코드는 공개하지 않아요. 개인이 만든 앱이며 삼성전자와 관련이 없어요. 소개 사이트: [justgyul.github.io/Noti](https://justgyul.github.io/Noti/)
