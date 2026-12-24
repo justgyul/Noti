@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noti</title>
+<meta name="description" content="지나간 알림을 모아 두는 알림 서랍장, 새 알림을 새 모습으로 띄우는 알림 디자인">
+<meta property="og:title" content="Noti">
+<meta property="og:site_name" content="Noti">
+<meta property="og:description" content="지나간 알림은 서랍에, 새 알림은 새 모습으로">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justgyul.github.io/Noti/">
+<meta property="og:image" content="https://justgyul.github.io/Noti/card2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="왼쪽은 알림 서랍장, 오른쪽은 알림 디자인을 소개하는 그림">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DB3F00">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#F2F2F4;--card:#fff;--ink:#111;--body:#444;--line:#DCDCE0;--accent:#C43B00;--hero:#DB3F00;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0E0E10;--card:#1E1E21;--ink:#fff;--body:#C4C4C8;--line:#333338;--accent:#FF8A5C;--hero:#B93600}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:500 17px/1.65 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:min(1040px,100% - 48px);margin:0 auto}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{color:var(--ink);font-weight:600;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.update{background:var(--card)}
+.update .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px 0}
+.update h2{font-size:22px;line-height:1.35;margin:0 0 4px}
+.update .get{flex:none;margin:0;background:var(--hero);color:#fff}
+[hidden]{display:none!important}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.half{display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;min-width:0}
+.half>*{width:min(456px,100% - 48px)}
+.left{background:var(--hero);align-items:flex-end;padding-right:64px}
+.right{background:#17171A;align-items:flex-start;padding-left:64px}
+.intro{padding:64px 0 48px}
+.name{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.name img{width:48px;height:48px;border-radius:12px}
+.half h2{color:#fff;font-size:clamp(30px,3.5vw,44px);line-height:1.25;letter-spacing:-.025em;margin:26px 0 14px}
+.intro>.lead{min-height:3.3em}
+.get{display:inline-flex;align-items:center;justify-content:center;min-height:58px;margin:26px 0 12px;padding:0 34px;border-radius:29px;background:#fff;color:#111;font-size:18px;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.get:active{transform:scale(.96)}
+.meta{font-size:15px}
+
+.scene{position:relative;height:350px}
+.note{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:0 14px;align-items:center;width:88%;margin:0 auto 12px;padding:14px 18px;border-radius:24px;background:#fff;color:#444;font-size:15px;line-height:1.45;box-shadow:0 6px 18px rgba(80,20,0,.16)}
+.note b{display:block;color:#111;font-size:16px;font-weight:600}
+.note i{width:44px;height:44px;border-radius:14px;background:#FFE3D6;color:#C43B00;display:grid;place-items:center;font-style:normal;font-weight:600}
+.note time{align-self:start;font-size:13px;color:#666}
+.left .note{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+.left .note:nth-child(1){animation-delay:.24s}.left .note:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{transform:translateY(200px);opacity:0}}
+.front{position:relative;z-index:1;height:76px;margin-top:-26px;border-radius:26px;background:#fff;box-shadow:0 10px 24px rgba(80,20,0,.22)}
+.chest{position:relative;height:320px;margin:-20px 5% 0;background:#FFECE3}
+.chest::before{content:"";display:block;height:88px;border-bottom:3px solid #F7B79C}
+.front::after,.chest::after{content:"";position:absolute;left:50%;width:76px;height:10px;margin-left:-38px;border-radius:5px;background:#FF4D00}
+.front::after{top:33px}.chest::after{top:50px;opacity:.75}
+.apps{display:grid;align-content:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;padding:44px 28px 0;border-radius:36px 36px 0 0;background:#2A2A2F;height:100%;overflow:hidden}
+.apps s{aspect-ratio:1;border-radius:26%;background:#4A4A52}
+.apps s:nth-child(3n+1){background:#FF6A1F}.apps s:nth-child(4n+3){background:#FFD2BD}.apps s:nth-child(7n){background:#8A8A94}
+.pop{position:absolute;left:4%;right:4%;top:26px;width:auto;margin:0;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 34px rgba(0,0,0,.34);padding:18px 20px;color:#2b2b2b;animation:drop .7s .35s cubic-bezier(.34,1.25,.64,1) both}
+.pop i{background:#FF4D00;color:#fff}.pop time{color:#333}
+@keyframes drop{from{transform:translateY(-130px) scale(.94);opacity:0}}
+
+.scan{display:flex;align-items:center;gap:20px;padding:28px 0;font-size:16px}
+.scan img{border-radius:14px;background:#fff}
+section{padding:80px 0 0}
+main h2{font-size:clamp(26px,3vw,34px);line-height:1.3;letter-spacing:-.02em;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:28px}
+.two>div{min-width:0}
+.two h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:16px}
+.two h3 img{width:32px;height:32px;border-radius:8px}
+.feats div{padding:18px 0;border-top:1px solid var(--line)}
+dt{color:var(--ink);font-size:18px;font-weight:600;margin-bottom:2px}
+.box{background:var(--card);border-radius:24px;padding:32px 36px}
+.box h2{margin-bottom:10px}.box p{max-width:42em}
+.help{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+b,.path{color:var(--ink);font-weight:600}
+.first{margin-top:28px}
+.first h3,.warn h3{font-size:19px;margin-bottom:4px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:0 14px;padding:14px 0}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--hero);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.warn{margin-top:28px;border:2px solid var(--accent)}
+footer{margin-top:80px;padding:32px 0 56px;border-top:1px solid var(--line);font-size:15px}
+footer p+p{margin-top:6px}
+
+@media(max-width:800px){
+ .split,.two{grid-template-columns:1fr}
+ .left,.right{align-items:center;padding:0}
+ .intro{padding:32px 0 32px}.intro>.lead{min-height:0}.get{width:100%}
+ .scene{height:270px}.left .note:nth-child(3){display:none}.pop{top:22px}
+ .scan{display:none}section{padding-top:60px}
+ .update .wrap{flex-direction:column;align-items:stretch}.update .get{width:auto}
+ .two{gap:44px 0}.box{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){.left .note,.pop{animation:none}.get{transition:none}}
+</style>
+</head>
+<body>
+<h1 class="sr">Noti, 알림 서랍장과 알림 디자인 다운로드</h1>
+<div class="update" id="update" role="status" hidden><div class="wrap">
+<div><h2></h2><p></p></div>
+<a class="get" download>업데이트 받기</a>
+</div></div>
+<header class="split">
+<div class="half left">
+<div class="intro">
+<p class="name"><img src="icon.svg" alt="">알림 서랍장</p>
+<h2>지운 알림도<br>서랍에는 남아요</h2>
+<p class="lead">받은 알림을 휴대폰 안에 모아 두고,<br>필요할 때 다시 찾아봐요.</p>
+<a class="get" href="NotiDrawer-v1.0.6.apk" download>알림 서랍장 다운로드</a>
+<p class="meta">v1.0.6, 0.7MB. One UI 4.0 이상</p>
+</div>
+<figure class="scene" role="img" aria-label="열린 서랍에서 알림 카드가 올라오는 예시 그림">
+<div class="note"><i>엄</i><span><b>엄마</b>저녁에 뭐 먹을래?</span><time>18:20</time></div>
+<div class="note"><i>택</i><span><b>택배</b>오늘 오후에 도착해요</span><time>13:05</time></div>
+<div class="front"></div><div class="chest"></div>
+</figure>
+</div>
+<div class="half right">
+<div class="intro">
+<p class="name"><img src="icon-design.svg" alt="">알림 디자인</p>
+<h2>새로 온 알림은<br>새 모습으로 떠요</h2>
+<p class="lead">갤럭시의 기본 알림 팝업을<br>뒤가 은은하게 비치는 디자인으로 바꿔요.</p>
+<a class="get" href="NotiDesign-v1.0.6.apk" download>알림 디자인 다운로드</a>
+<p class="meta">v1.0.6, 0.4MB. One UI 4.0 이상</p>
+</div>
+<figure class="scene" role="img" aria-label="휴대폰 화면 위에 반투명한 새 알림이 떠 있는 예시 그림">
+<div class="apps"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>
+<div class="note pop"><i>민</i><span><b>민지</b>사진 보냈어! 확인해 봐</span><time>지금</time></div>
+</figure>
+</div>
+</header>
+
+<main class="wrap">
+<div class="scan"><img src="qr.svg" width="104" height="104" alt="이 페이지 주소가 담긴 QR 코드"><p>PC로 보고 있다면<br>휴대폰 카메라로 찍어 주세요.</p></div>
+
+<section style="padding-top:44px">
+<h2>하나만 써도, 함께 써도 돼요</h2>
+<p>두 앱은 따로 움직여요. 필요한 것만 받아 주세요.</p>
+<div class="two">
+<div><h3><img src="icon.svg" alt="">알림 서랍장</h3>
+<dl class="feats">
+<div><dt>검색하고 골라 보기</dt><dd>단어로 찾거나 날짜와 앱을 골라 볼 수 있어요.</dd></div>
+<div><dt>대화방별로 펼쳐 보기</dt><dd>같은 대화방에서 온 알림을 한꺼번에 볼 수 있어요.</dd></div>
+<div><dt>잠금화면과 알림창에서 열기</dt><dd>앱을 열지 않아도 지난 알림을 볼 수 있어요.</dd></div>
+<div><dt>보관 기간 정하기</dt><dd>하루부터 1년까지, 또는 제한 없이. 최대 1,000개까지 보관해요.</dd></div>
+</dl></div>
+<div><h3><img src="icon-design.svg" alt="">알림 디자인</h3>
+<dl class="feats">
+<div><dt>새 알림 팝업</dt><dd>기본 팝업 대신 새 디자인의 알림이 떠요.</dd></div>
+<div><dt>비치는 정도 고르기</dt><dd>미리 보면서 블러 세기를 조절할 수 있어요.</dd></div>
+<div><dt>떠 있는 시간 고르기</dt><dd>5초부터 20초까지 정할 수 있어요.</dd></div>
+<div><dt>단체방 알림 줄이기</dt><dd>짧은 시간에 알림이 몰리는 단체방은 잠시 쉬었다가 모아서 알려 줘요.</dd></div>
+</dl></div>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h2>알림은 휴대폰 밖으로 나가지 않아요</h2>
+<p>두 앱 모두 업데이트를 확인하고 받을 때만 인터넷을 써요. 알림 내용은 보내지 않아요. 서랍장은 알림을 암호화해서 휴대폰 안에만 저장하고, 알림 디자인은 알림 내용을 저장하지 않아요.</p>
+<p style="margin-top:8px">개인정보처리방침: <a href="privacy.html">알림 서랍장</a>, <a href="privacy-design.html">알림 디자인</a></p>
+</div>
+</section>
+
+<section id="install">
+<h2>설치하는 방법</h2>
+<p>처음 두 가지는 두 앱이 같아요.</p>
+<div class="box first">
+<h3>받은 파일 열기</h3>
+<p>다운로드가 끝나면 파일을 눌러 주세요. '출처를 알 수 없는 앱' 안내가 나오면 설정에서 허용한 뒤 설치해요. 설치가 막힌다면 <span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span>을 잠깐 꺼 주세요. 휴대폰을 보호하는 기능이니 설치가 끝나면 꼭 다시 켜 주세요.</p>
+<div class="help"><h3>'제한된 설정'이라고 나온다면</h3>
+<p><span class="path">설정 → 애플리케이션</span>에서 설치한 앱으로 들어가 오른쪽 위 ⋮를 누르고 <span class="path">제한된 설정 허용</span>을 골라 주세요. 그런 다음 권한을 다시 켜면 돼요.</p></div>
+</div>
+<div class="two">
+<div><h3><img src="icon.svg" alt="">알림 서랍장</h3>
+<ol class="steps">
+<li><p><b>배터리 최적화 제외</b>를 허용해 주세요. 앱이 절전 때문에 멈추지 않게 해요.</p></li>
+<li><p><b>알림 접근</b>을 켜 주세요. 알림을 서랍에 저장하는 데 필요해요.</p></li>
+<li><p><b>접근성</b>을 켜 주세요. 서랍을 화면에 보여 주는 데 필요해요.</p></li>
+</ol></div>
+<div><h3><img src="icon-design.svg" alt="">알림 디자인</h3>
+<ol class="steps">
+<li><p>앱 안내에 따라 <b>기본 권한 4개</b>를 허용해 주세요.</p></li>
+<li><p>안내에 나오는 <b>Shizuku</b> 앱을 설치하고 연결해 주세요. 기본 팝업을 끄는 데 필요하고, 연결할 때 Wi-Fi가 있어야 해요.</p></li>
+<li><p>마지막으로 <b>삼성 기본 팝업 끄기</b>를 누르면 새 디자인이 켜져요.</p></li>
+</ol></div>
+</div>
+<div class="box warn">
+<h3>알림 디자인을 지우기 전에 꼭 읽어 주세요</h3>
+<p>앱에서 <span class="path">새 알림 디자인 사용</span>을 먼저 꺼 주세요. 끄지 않고 지우면 휴대폰의 기본 알림 팝업도 계속 뜨지 않아요. 앱이 강제로 종료됐을 때도 팝업이 안 뜰 수 있는데, 앱을 한 번 열면 돌아와요.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>아이폰에서는 쓸 수 없어요. 새 버전은 앱 설정의 '업데이트 확인'에서 바로 받을 수 있어요.</p>
+<p>문의 <a href="mailto:justgyul8@gmail.com">justgyul8@gmail.com</a></p>
+</div></footer>
+<script>
+// v1.0.1 앱의 "업데이트 확인" 버튼으로 들어오면 주소 끝(#drawer-1.0.1)의 버전을 이 페이지의 버전과 비교함. 다른 곳으로 보내지 않음
+(function(){
+  var re=/^#(drawer|design)-(\d+(?:\.\d+)*)$/, m=re.exec(location.hash);
+  addEventListener("hashchange",function(){ if(re.test(location.hash)) location.reload(); });
+  if(!m) return;
+  var app=m[1]==="drawer"?["알림 서랍장","NotiDrawer"]:["알림 디자인","NotiDesign"];
+  var link=document.querySelector(".split a[href^=\""+app[1]+"-v\"]"), v=link&&/-v([\d.]+)\.apk/.exec(link.getAttribute("href"));
+  if(!v) return;
+  var a=v[1].split("."), b=m[2].split("."), d=0;
+  for(var i=0;i<Math.max(a.length,b.length)&&!d;i++) d=(+a[i]||0)-(+b[i]||0);
+  var box=document.getElementById("update"), get=box.querySelector("a");
+  box.querySelector("h2").textContent=app[0]+(d>0?" 새 버전이 있어요":"은 최신 버전이에요");
+  box.querySelector("p").textContent=d>0?"지금 v"+m[2]+", 새 버전 v"+v[1]+". 받은 파일을 열면 설정은 그대로 두고 업데이트돼요.":"지금 v"+m[2]+"을 쓰고 있어요.";
+  if(d>0) get.href=link.getAttribute("href"); else get.hidden=true;
+  box.hidden=false; scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
