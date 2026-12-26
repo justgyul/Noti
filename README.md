@@ -10,8 +10,8 @@ One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 
 | 앱 | 하는 일 | 받기 |
 |---|---|---|
-| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.8.apk](https://github.com/justgyul/Noti/releases/download/v1.0.8/NotiDrawer-v1.0.8.apk) |
-| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.8.apk](https://github.com/justgyul/Noti/releases/download/v1.0.8/NotiDesign-v1.0.8.apk) |
+| **알림 서랍장** | 받은 알림을 모아 두고, 지운 뒤에도 다시 볼 수 있어요. | [NotiDrawer-v1.0.9.apk](https://github.com/justgyul/Noti/releases/download/v1.0.9/NotiDrawer-v1.0.9.apk) |
+| **알림 디자인** | 기본 알림 팝업을 부드러운 애니메이션과 예쁜 디자인으로 바꿔요. | [NotiDesign-v1.0.9.apk](https://github.com/justgyul/Noti/releases/download/v1.0.9/NotiDesign-v1.0.9.apk) |
 
 > [!WARNING]
 > **알림 디자인을 지우기 전에** 앱에서 **새 알림 디자인 사용**을 먼저 꺼 주세요. 끄지 않고 지우면 휴대폰의 기본 알림 팝업도 계속 뜨지 않아요.
@@ -61,8 +61,7 @@ One UI 4.0(Android 12) 이상에서 쓸 수 있어요.
 ### 찾기
 
 - **검색:** 아래 가운데 **돋보기**를 누르고 단어를 입력해요.
-- **날짜:** 오른쪽 위 달력 버튼에서 하루 또는 기간을 골라 볼 수 있어요.
-- **앱:** 오른쪽 위 앱 버튼에서 보고 싶은 앱을 여러 개 고를 수 있어요.
+- **날짜와 앱:** 오른쪽 위 필터 버튼에서 하루 또는 기간과 보고 싶은 앱을 함께 고를 수 있어요. 앱은 여러 개 고를 수 있어요.
 - 목록을 많이 내리면 오른쪽 아래에 **맨 위로** 가는 버튼이 나타나요.
 
 ### 알림을 꾹 누르면
